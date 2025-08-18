@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Academic Faculty Management Design System */
+
+@layer base {
+  :root {
+    /* Academic Color Palette */
+    --background: 240 10% 98%;
+    --foreground: 230 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 230 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 15% 15%;
+
+    /* Academic Blue Primary */
+    --primary: 220 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 220 70% 60%;
+
+    /* Academic Purple Secondary */
+    --secondary: 260 40% 92%;
+    --secondary-foreground: 260 15% 25%;
+
+    --muted: 240 10% 96%;
+    --muted-foreground: 230 10% 45%;
+
+    /* Academic Accent */
+    --accent: 280 50% 88%;
+    --accent-foreground: 280 15% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 10% 90%;
+    --input: 240 10% 95%;
+    --ring: 220 70% 50%;
+
+    --radius: 0.75rem;
+
+    /* Academic Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 70% 50%), hsl(280 60% 55%));
+    --gradient-secondary: linear-gradient(135deg, hsl(240 30% 95%), hsl(260 20% 92%));
+    --gradient-accent: linear-gradient(135deg, hsl(220 40% 85%), hsl(280 30% 85%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 50%) 0%, hsl(280 60% 55%) 50%, hsl(310 50% 60%) 100%);
+    
+    /* Academic Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(220 70% 50% / 0.15);
+    --shadow-medium: 0 8px 40px -8px hsl(220 70% 50% / 0.25);
+    --shadow-strong: 0 12px 60px -12px hsl(220 70% 50% / 0.35);
+    --shadow-glow: 0 0 50px hsl(220 70% 60% / 0.4);
+
+    /* Academic Animations */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Academic Theme */
+    --background: 230 25% 8%;
+    --foreground: 240 10% 95%;
+  }
+
+  :root.high-contrast {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 90%;
+    --muted-foreground: 0 0% 0%;
+    --accent: 0 0% 100%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 100%;
+    --ring: 0 0% 0%;
+    --radius: 0.75rem;
+    outline: 2px solid #000 !important;
+    outline-offset: 2px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
