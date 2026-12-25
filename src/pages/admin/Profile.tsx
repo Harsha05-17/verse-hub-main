@@ -69,7 +69,10 @@ export default function AdminProfile() {
 			const file = e.target.files?.[0];
 			if (file) {
 				const reader = new FileReader();
-				reader.onload = () => {\n\t\t\t\t\tconst result = reader.result;\n\t\t\t\t\tif (typeof result === 'string') setAvatarPreview(result);\n\t\t\t\t};
+				reader.onload = () => {
+          const result = reader.result;
+          if (typeof result === "string") setAvatarPreview(result);
+        };
 				reader.readAsDataURL(file);
 			}
 		};
