@@ -84,7 +84,7 @@ const FacultyResearch: React.FC = () => {
 				doi: newPub.doi,
 				year: Number(newPub.year),
 				authors: Array.from(authorList).filter(Boolean),
-				status: newPub.status as any,
+				status: newPub.status as 'draft' | 'under-review' | 'accepted' | 'published',
 				citations: 0
 			});
 			setShowAdd(false);
