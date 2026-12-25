@@ -87,7 +87,7 @@ const FacultyFeedback: React.FC = () => {
 	const [showBulkReply, setShowBulkReply] = useState(false);
 	const [page, setPage] = useState(1);
 	const [pageSize, setPageSize] = useState(5);
-	const [selectedFeedback, setSelectedFeedback] = useState<any | null>(null);
+	const [selectedFeedback, setSelectedFeedback] = useState<(typeof mockFeedback)[number] | null>(null);
 	const user = useStore(s => s.user);
 	const facultyList = useStore(s => s.faculty);
 	const courses = useStore(s => s.courses);
@@ -528,7 +528,7 @@ const FacultyFeedback: React.FC = () => {
 									<option value="all">All Courses</option>
 									{allCourseNames.map(name => <option key={name} value={name}>{name}</option>)}
 								</select>
-						<select className="border rounded px-2 py-2" value={sentimentFilter} onChange={e => setSentimentFilter(e.target.value as any)}>
+						<select className="border rounded px-2 py-2" value={sentimentFilter} onChange={e => setSentimentFilter(e.target.value as 'all' | 'positive' | 'neutral' | 'negative')}>
 							<option value="all">All Sentiments</option>
 							<option value="positive">Positive</option>
 							<option value="neutral">Neutral</option>
