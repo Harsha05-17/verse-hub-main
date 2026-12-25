@@ -75,7 +75,7 @@ const FacultyProfile: React.FC = () => {
 											<div className="flex items-center gap-2 text-base"><Phone className="w-4 h-4 text-primary" /> <span>{faculty.phone}</span></div>
 										</div>
 										<div className="space-y-2">
-											<div className="flex items-center gap-2 text-base"><Info className="w-4 h-4 text-primary" /> <span>{((faculty as any)?.bio ? String((faculty as any).bio) : <span className="text-muted-foreground">No bio provided.</span>)}</span></div>
+											<div className="flex items-center gap-2 text-base"><Info className="w-4 h-4 text-primary" /> <span>{(faculty.bio ? String(faculty.bio) : <span className="text-muted-foreground">No bio provided.</span>)}</span></div>
 										</div>
 									</div>
 									<div className="border-t pt-6 mt-4">
@@ -132,13 +132,13 @@ const FacultyProfile: React.FC = () => {
 																		</div>
 																		<div className="flex items-center gap-2">
 																			<Briefcase className="w-4 h-4 text-primary" />
-																			<Input type="text" placeholder="Position" value={(profile as any)?.position || (faculty as any)?.position || ''} onChange={e => setProfile(p => ({ ...p, position: e.target.value }))} />
+																			<Input type="text" placeholder="Position" value={profile?.position || faculty.position || ''} onChange={e => setProfile(p => ({ ...p, position: e.target.value }))} />
 																		</div>
 																		<div className="flex items-center gap-2">
 																			<Phone className="w-4 h-4 text-primary" />
 																			<Input type="text" placeholder="Phone" value={profile?.phone || ''} onChange={e => setProfile(p => ({ ...p, phone: e.target.value }))} />
 																		</div>
-																		<Textarea placeholder="Bio" value={(profile as any)?.bio || (faculty as any)?.bio || ''} onChange={e => setProfile(p => ({ ...p, bio: e.target.value }))} />
+																		<Textarea placeholder="Bio" value={profile?.bio || faculty.bio || ''} onChange={e => setProfile(p => ({ ...p, bio: e.target.value }))} />
 																		<div className="flex gap-2">
 																			<Button onClick={handleSave} className="w-32 flex items-center gap-2"><Edit2 className="w-4 h-4" />Save</Button>
 																			<Button variant="outline" onClick={() => setEditing(false)} className="w-32">Cancel</Button>
