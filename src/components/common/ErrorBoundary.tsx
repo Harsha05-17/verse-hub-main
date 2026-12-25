@@ -2,30 +2,36 @@ import React from "react";
 
 interface ErrorBoundaryState {
   hasError: boolean;
-  error: any;
+  error: unknown;
 }
 
-export class ErrorBoundary extends React.Component<React.PropsWithChildren<{}>, ErrorBoundaryState> {
-  constructor(props: any) {
+type ErrorBoundaryProps = React.PropsWithChildren<Record<string, never>>;
+
+export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
   }
 
-  static getDerivedStateFromError(error: any) {
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: any, errorInfo: any) {
-    // You can log error info here if needed
-    // console.error(error, errorInfo);
+  componentDidCatch(_error: Error, _errorInfo: React.ErrorInfo) {
+    // Report errors through the application's configured telemetry layer when one exists.
   }
 
   render() {
     if (this.state.hasError) {
+      const message =
+        this.state.error instanceof Error
+          ? this.state.error.message
+          : String(this.state.error ?? "Unknown error");
+
       return (
-        <div style={{ padding: 32, color: 'red', fontWeight: 'bold' }}>
+        <div style={{ padding: 32, color: "red", fontWeight: "bold" }}>
           <h1>Something went wrong.</h1>
-          <pre>{this.state.error?.toString()}</pre>
+          <pre>{message}</pre>
         </div>
       );
     }
