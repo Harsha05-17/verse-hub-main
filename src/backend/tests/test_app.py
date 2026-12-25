@@ -36,8 +36,8 @@ def login(client, email="person@example.com", password="correct-horse-battery"):
     return client.post("/api/login", json={"email": email, "password": password})
 
 
-def auth_headers(client):
-    token = login(client).get_json()["access_token"]
+def auth_headers(client, email="person@example.com"):
+    token = login(client, email=email).get_json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
 
 
@@ -175,3 +175,62 @@ def test_legacy_plaintext_passwords_are_migrated(tmp_path):
         ).fetchone()
     assert plaintext == ""
     assert check_password_hash(password_hash, "legacy-password-123")
+
+
+def test_attendance_and_feedback_are_isolated_between_users(client):
+    assert register(client, email="alice@example.com").status_code == 201
+    alice_headers = auth_headers(client, email="alice@example.com")
+    assert client.post(
+        "/api/attendance",
+        json={"date": "2026-12-25", "status": "present"},
+        headers=alice_headers,
+    ).status_code == 201
+    assert client.post(
+        "/api/feedback",
+        json={"comment": "Alice private feedback", "rating": 5},
+        headers=alice_headers,
+    ).status_code == 201
+
+    assert register(client, email="bob@example.com").status_code == 201
+    bob_headers = auth_headers(client, email="bob@example.com")
+    assert client.get("/api/attendance", headers=bob_headers).get_json() == []
+    assert client.get("/api/feedback", headers=bob_headers).get_json() == []
+
+    assert client.post(
+        "/api/feedback",
+        json={"comment": "Bob feedback", "rating": 4},
+        headers=bob_headers,
+    ).status_code == 201
+    bob_feedback = client.get("/api/feedback", headers=bob_headers).get_json()
+    alice_feedback = client.get("/api/feedback", headers=alice_headers).get_json()
+    assert [item["comment"] for item in bob_feedback] == ["Bob feedback"]
+    assert [item["comment"] for item in alice_feedback] == ["Alice private feedback"]
+
+
+def test_feedback_endpoints_require_authentication(client):
+    assert client.get("/api/feedback").status_code == 401
+    assert client.post(
+        "/api/feedback", json={"comment": "Unauthenticated", "rating": 5}
+    ).status_code == 401
+
+
+def test_production_startup_requires_a_jwt_secret(tmp_path, monkeypatch):
+    monkeypatch.delenv("JWT_SECRET_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="JWT_SECRET_KEY must be set"):
+        create_app(
+            {
+                "TESTING": False,
+                "DATABASE_PATH": str(tmp_path / "production.sqlite3"),
+            }
+        )
+
+
+def test_cors_allows_only_configured_origin(client):
+    allowed = client.get(
+        "/api/health", headers={"Origin": "http://localhost:5173"}
+    )
+    blocked = client.get(
+        "/api/health", headers={"Origin": "https://untrusted.example"}
+    )
+    assert allowed.headers.get("Access-Control-Allow-Origin") == "http://localhost:5173"
+    assert "Access-Control-Allow-Origin" not in blocked.headers
