@@ -40,4 +40,4 @@ jobs:
       - name: Run backend security and API tests
         env:
           JWT_SECRET_KEY: test-only-secret-for-ci
-        run: cd src/backend && pytest -q
+        run: cd src/backend && python -m pytest -q
