@@ -1,6 +1,12 @@
 # Verse Hub
 
-Verse Hub is a web application prototype built with React, TypeScript, and Vite. The repository also contains a local SQLite database file and backend-related source; the exact data model and deployment readiness should be reviewed before treating it as a production application.
+**A React and TypeScript application prototype with a synthetic SQLite dataset for local development and demonstration.**
+
+Verse Hub is a web application prototype built with React, TypeScript, and Vite. It includes frontend workflows and a tracked SQLite database that the repository owner has confirmed contains synthetic/demo records only.
+
+## Project status
+
+This repository is a prototype, not a production-ready institutional system. Confirm the backend implementation, database schema, authentication, authorization, validation, and test coverage before deploying it or connecting real users or records.
 
 ## Technology
 
@@ -12,6 +18,7 @@ Verse Hub is a web application prototype built with React, TypeScript, and Vite.
 - TanStack Query
 - Chart.js / Recharts
 - Zustand
+- SQLite demo database
 
 ## Getting started
 
@@ -46,22 +53,22 @@ Use the local URL printed by Vite.
 - `src/` — frontend source, components, hooks, layout, and backend-related code
 - `public/` — static assets
 - `index.html` — Vite HTML entry point
+- `facultyverse.db` — synthetic SQLite demonstration database
 
-## Security notice
+## Security and data handling
 
-A SQLite database file named `facultyverse.db` is tracked in this repository. The repository owner has confirmed that the current database contains synthetic/demo data only. It is included as a development sample, not as a source of real institutional records. Keep it synthetic: never add real faculty/student records, credentials, session data, or private information. Re-check the database contents before each public release.
+The currently tracked `facultyverse.db` contains synthetic/demo data only, as confirmed by the repository owner. Keep it synthetic. Never add real faculty/student records, credentials, session data, or private information.
 
 Before using this project with real data:
-1. Determine whether the tracked database contains personal, confidential, or otherwise sensitive information.
-2. If it does, remove it from the current repository revision and rotate any credentials it contains; removing a file from the latest commit does not erase it from Git history.
-3. If sensitive data was ever committed, consider the data exposed and follow GitHub's guidance for sensitive-data removal from repository history.
-4. Use a synthetic, empty database or documented migration/seed scripts instead.
-5. Keep database files and environment secrets out of Git.
+1. Design and document the data model and retention requirements.
+2. Add authentication and role-based authorization on the server, not only in the UI.
+3. Validate and authorise every API operation.
+4. Add tests for access control and data-handling boundaries.
+5. Use migrations and reproducible seed scripts instead of committing a mutable database.
+6. Review privacy, security, backup, and deployment controls.
 
-## Project status
-
-This repository is documented as a prototype. Confirm the backend implementation, database schema, authentication, authorization, validation, and tests before deploying it or describing it as production-ready.
+If sensitive data is ever committed, treat it as exposed. Deleting a file from the latest revision does not remove it from Git history; follow GitHub's sensitive-data remediation guidance and rotate affected credentials.
 
 ## License
 
-No open-source license is declared here. Do not assume the repository is licensed for reuse.
+No open-source license is declared. Do not assume the repository is licensed for reuse.
