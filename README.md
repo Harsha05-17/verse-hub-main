@@ -1,73 +1,99 @@
 # Verse Hub
 
-**A React and TypeScript application prototype with a synthetic SQLite dataset for local development and demonstration.**
+**A React and TypeScript application prototype with a synthetic SQLite dataset and a separately testable Flask API example.**
 
-Verse Hub is a web application prototype built with React, TypeScript, and Vite. It includes frontend workflows and a tracked SQLite database that the repository owner has confirmed contains synthetic/demo records only.
+Verse Hub is a web application prototype built with React, TypeScript, and Vite. The repository includes frontend workflows and a minimal Flask API demonstrating authentication and user-scoped data access.
 
 ## Project status
 
-This repository is a prototype, not a production-ready institutional system. Confirm the backend implementation, database schema, authentication, authorization, validation, and test coverage before deploying it or connecting real users or records.
+This repository is a prototype, not a production-ready institutional system. Do not connect real faculty/student records or deploy it for real users without a security, privacy, operational, and accessibility review.
 
 ## Technology
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- TanStack Query
-- Chart.js / Recharts
-- Zustand
-- SQLite demo database
+- React 18, TypeScript, Vite, Tailwind CSS
+- React Router, TanStack Query, Chart.js / Recharts, Zustand
+- Flask, Flask-JWT-Extended, SQLite
+- pytest, GitHub Actions
 
 ## Getting started
 
-### Prerequisites
+### Frontend
 
-- Node.js LTS
-- npm
-
-### Install and run
+Requirements: Node.js 20+ and npm.
 
 ```bash
 git clone https://github.com/Harsha05-17/verse-hub-main.git
 cd verse-hub-main
-npm install
+npm ci
 npm run dev
 ```
 
-Use the local URL printed by Vite.
+### Flask API (local demonstration only)
 
-## Available scripts
+Requirements: Python 3.12+.
+
+**Windows PowerShell**
+```powershell
+cd src/backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+$env:JWT_SECRET_KEY = python -c "import secrets; print(secrets.token_urlsafe(48))"
+$env:CORS_ORIGINS = "http://localhost:5173"
+python app.py
+```
+
+**macOS / Linux**
+```bash
+cd src/backend
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+export JWT_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export CORS_ORIGINS="http://localhost:5173"
+python app.py
+```
+
+The API listens on `127.0.0.1:5000` by default. It uses a local SQLite file. The database path can be overridden with `DATABASE_PATH`.
+
+## Available commands
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production frontend build |
-| `npm run build:dev` | Build using development mode |
+| `npm run dev` | Start the Vite development server |
+| `npm run build` | Build the frontend |
 | `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build |
+| `cd src/backend && pytest -q` | Run Flask API tests |
 
-## Repository layout
+## Backend security baseline
 
-- `src/` — frontend source, components, hooks, layout, and backend-related code
-- `public/` — static assets
-- `index.html` — Vite HTML entry point
-- `facultyverse.db` — synthetic SQLite demonstration database
+The Flask example is intentionally limited and is not a production identity service. Its current safeguards include:
 
-## Security and data handling
+- Startup fails when `JWT_SECRET_KEY` is missing; there is no hard-coded production fallback.
+- CORS is restricted to configured origins (localhost Vite by default).
+- Passwords are stored as Werkzeug password hashes, not plaintext.
+- Legacy plaintext password values are hashed during database initialization and then blanked in the legacy column.
+- Public registration always assigns the `faculty` role; clients cannot self-assign privileged roles.
+- Login responses contain only public user fields and never serialize password columns.
+- JWTs have a short configured lifetime; protected routes scope attendance and feedback to the authenticated user.
+- Request bodies, dates, attendance states, feedback lengths, and ratings are validated.
+- SQLite connections are closed and transactions are rolled back on exceptions.
 
-The currently tracked `facultyverse.db` contains synthetic/demo data only, as confirmed by the repository owner. Keep it synthetic. Never add real faculty/student records, credentials, session data, or private information.
+The Supabase demonstration route was removed because the previous implementation required Supabase credentials during module import and could prevent the local API from starting when those values were absent.
 
-Before using this project with real data:
-1. Design and document the data model and retention requirements.
-2. Add authentication and role-based authorization on the server, not only in the UI.
-3. Validate and authorise every API operation.
-4. Add tests for access control and data-handling boundaries.
-5. Use migrations and reproducible seed scripts instead of committing a mutable database.
-6. Review privacy, security, backup, and deployment controls.
+### Important deployment limitations
 
-If sensitive data is ever committed, treat it as exposed. Deleting a file from the latest revision does not remove it from Git history; follow GitHub's sensitive-data remediation guidance and rotate affected credentials.
+This API is a learning prototype, not a production-ready authentication service. Before any real deployment, add and independently review rate limiting and abuse controls, HTTPS and secure deployment configuration, account recovery and token revocation, administrator provisioning, audit logging, formal database migrations, backup/restore procedures, and a complete authorization policy. Run a privacy and threat-model review. Never use the included synthetic database with real people or institutional data.
+
+If a credential was ever committed, treat it as exposed. Deleting it from the latest revision does not remove it from Git history; rotate the credential and assess the affected service.
+
+## Data handling
+
+The tracked SQLite file is synthetic demonstration data only. Keep it synthetic. Never add real faculty/student records, credentials, session data, or private information. Prefer disposable local databases for development and do not commit a live database.
+
+## Quality checks
+
+GitHub Actions runs the frontend production build and lint command, plus Python backend tests. A passing backend test suite does not certify the full frontend/backend integration or production security.
 
 ## License
 
