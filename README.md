@@ -49,7 +49,7 @@ Use the local URL printed by Vite.
 
 ## Security notice
 
-A SQLite database file is currently tracked in this repository. A database committed to a public repository can expose personal or operational data. Do not put real user records, credentials, session data, or private information in a public repository.
+A SQLite database file named `facultyverse.db` is tracked in this repository. The repository owner has confirmed that the current database contains synthetic/demo data only. It is included as a development sample, not as a source of real institutional records. Keep it synthetic: never add real faculty/student records, credentials, session data, or private information. Re-check the database contents before each public release.
 
 Before using this project with real data:
 1. Determine whether the tracked database contains personal, confidential, or otherwise sensitive information.
