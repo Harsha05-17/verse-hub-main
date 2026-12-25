@@ -23,19 +23,19 @@ const responseTemplates = [
 	},
 	{
 		label: 'Deadline Reminder',
-		get: (mentee: any) => `Hi ${mentee.name}, just a reminder to check your upcoming goal deadlines. Let me know if you have any blockers.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, just a reminder to check your upcoming goal deadlines. Let me know if you have any blockers.`
 	},
 	{
 		label: 'Schedule 1:1',
-		get: (mentee: any) => `Hi ${mentee.name}, let's schedule a 1:1 meeting to discuss your progress and any challenges.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, let's schedule a 1:1 meeting to discuss your progress and any challenges.`
 	},
 	{
 		label: 'At-Risk Intervention',
-		get: (mentee: any) => `Hi ${mentee.name}, I've noticed some of your goals are pending. Let's connect soon to ensure you have the support you need.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, I've noticed some of your goals are pending. Let's connect soon to ensure you have the support you need.`
 	},
 	{
 		label: 'Custom',
-		get: (mentee: any) => ''
+		get: (mentee: Mentee) => ''
 	}
 ];
 
