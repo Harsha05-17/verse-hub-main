@@ -36,8 +36,8 @@ def login(client, email="person@example.com", password="correct-horse-battery"):
     return client.post("/api/login", json={"email": email, "password": password})
 
 
-def auth_headers(client):
-    token = login(client).get_json()["access_token"]
+def auth_headers(client, email="person@example.com"):
+    token = login(client, email=email).get_json()["access_token"]
     return {"Authorization": f"Bearer {token}"}
 
 
@@ -179,7 +179,7 @@ def test_legacy_plaintext_passwords_are_migrated(tmp_path):
 
 def test_attendance_and_feedback_are_isolated_between_users(client):
     assert register(client, email="alice@example.com").status_code == 201
-    alice_headers = auth_headers(client)
+    alice_headers = auth_headers(client, email="alice@example.com")
     assert client.post(
         "/api/attendance",
         json={"date": "2026-12-25", "status": "present"},
@@ -192,7 +192,7 @@ def test_attendance_and_feedback_are_isolated_between_users(client):
     ).status_code == 201
 
     assert register(client, email="bob@example.com").status_code == 201
-    bob_headers = auth_headers(client)
+    bob_headers = auth_headers(client, email="bob@example.com")
     assert client.get("/api/attendance", headers=bob_headers).get_json() == []
     assert client.get("/api/feedback", headers=bob_headers).get_json() == []
 
