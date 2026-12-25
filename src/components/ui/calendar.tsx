@@ -15,7 +15,7 @@ export type CalendarEvent = {
 export type CalendarProps = React.ComponentProps<typeof DayPicker> & {
   events?: CalendarEvent[];
   onEventClick?: (event: CalendarEvent) => void;
-  eventColorKey?: string;
+  eventColorKey?: keyof CalendarEvent;
 };
 
 function Calendar({
@@ -25,6 +25,7 @@ function Calendar({
   events = [],
   onEventClick,
   eventColorKey = "color",
+  onDayClick: onDayClickProp,
   ...props
 }: CalendarProps) {
   const [selectedDay, setSelectedDay] = React.useState<Date | undefined>();
@@ -59,9 +60,7 @@ function Calendar({
                 className="inline-block h-2 w-2 rounded-full"
                 style={{
                   background:
-                    eventColorKey === "color"
-                      ? event.color || "#6366f1"
-                      : "#6366f1",
+                    event[eventColorKey] || "#6366f1",
                 }}
                 title={event.title}
               />
@@ -79,7 +78,7 @@ function Calendar({
     React.ComponentProps<typeof DayPicker>["onDayClick"]
   > = (date, selected, event) => {
     setSelectedDay(date);
-    props.onDayClick?.(date, selected, event);
+    onDayClickProp?.(date, selected, event);
   };
 
   const selectedKey = selectedDay
@@ -131,8 +130,8 @@ function Calendar({
           Day: renderDay,
         }}
         modifiers={modifiers}
-        onDayClick={handleDayClick}
         {...props}
+        onDayClick={handleDayClick}
       />
       {selectedEvents.length > 0 && (
         <div className="mt-2 rounded border bg-muted/30 p-2">
