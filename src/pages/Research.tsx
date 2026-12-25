@@ -146,7 +146,7 @@ export default function Research() {
       doi: newPublication.doi || `10.1000/${Math.floor(Math.random() * 1000)}`,
       year: newPublication.year,
       authors: newPublication.authors.split(',').map(a => a.trim()),
-      status: newPublication.status as any,
+      status: newPublication.status as 'draft' | 'under-review' | 'accepted' | 'published',
       citations: 0
     });
 
