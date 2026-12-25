@@ -1,4 +1,3 @@
-
 import * as React from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { DayPicker } from "react-day-picker";
@@ -6,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
 export type CalendarEvent = {
-  date: string; // yyyy-mm-dd
+  date: string;
   type: string;
   title: string;
   color?: string;
@@ -25,61 +24,67 @@ function Calendar({
   showOutsideDays = true,
   events = [],
   onEventClick,
-  eventColorKey = 'color',
+  eventColorKey = "color",
   ...props
 }: CalendarProps) {
   const [selectedDay, setSelectedDay] = React.useState<Date | undefined>();
-  // Map events by date for quick lookup
   const eventsByDate = React.useMemo(() => {
     const map: Record<string, CalendarEvent[]> = {};
-    events.forEach(ev => {
-      if (!map[ev.date]) map[ev.date] = [];
-      map[ev.date].push(ev);
+    events.forEach((event) => {
+      if (!map[event.date]) map[event.date] = [];
+      map[event.date].push(event);
     });
     return map;
   }, [events]);
 
-  // Add event dots to days
   const modifiers = {
     hasEvent: (date: Date) => {
       const key = date.toISOString().slice(0, 10);
-      return !!eventsByDate[key];
-    }
+      return Boolean(eventsByDate[key]);
+    },
   };
 
-
-  // react-day-picker DayProps signature
-  const renderDay = (dayProps: any) => {
-    const date: Date = dayProps.date || dayProps.day || dayProps;
+  const renderDay = (dayProps: { date: Date }) => {
+    const date = dayProps.date;
     const key = date.toISOString().slice(0, 10);
     const dayEvents = eventsByDate[key] || [];
     return (
-      <div className="relative w-full h-full flex flex-col items-center justify-center">
+      <div className="relative flex h-full w-full flex-col items-center justify-center">
         <span>{date.getDate()}</span>
         {dayEvents.length > 0 && (
-          <div className="flex gap-0.5 mt-0.5">
-            {dayEvents.slice(0, 3).map((ev, i) => (
+          <div className="mt-0.5 flex gap-0.5">
+            {dayEvents.slice(0, 3).map((event, index) => (
               <span
-                key={i}
-                className="inline-block w-2 h-2 rounded-full"
-                style={{ background: ev[eventColorKey] || '#6366f1' }}
-                title={ev.title}
+                key={index}
+                className="inline-block h-2 w-2 rounded-full"
+                style={{
+                  background:
+                    eventColorKey === "color"
+                      ? event.color || "#6366f1"
+                      : "#6366f1",
+                }}
+                title={event.title}
               />
             ))}
-            {dayEvents.length > 3 && <span className="text-xs ml-1">+{dayEvents.length - 3}</span>}
+            {dayEvents.length > 3 && (
+              <span className="ml-1 text-xs">+{dayEvents.length - 3}</span>
+            )}
           </div>
         )}
       </div>
     );
   };
 
-  function handleDayClick(date: Date, selected: any, e: any) {
+  const handleDayClick: NonNullable<
+    React.ComponentProps<typeof DayPicker>["onDayClick"]
+  > = (date, selected, event) => {
     setSelectedDay(date);
-    if (props.onDayClick) props.onDayClick(date, selected, e);
-  }
+    props.onDayClick?.(date, selected, event);
+  };
 
-  // List events for selected day
-  const selectedKey = selectedDay ? selectedDay.toISOString().slice(0, 10) : undefined;
+  const selectedKey = selectedDay
+    ? selectedDay.toISOString().slice(0, 10)
+    : undefined;
   const selectedEvents = selectedKey ? eventsByDate[selectedKey] || [] : [];
 
   return (
@@ -101,8 +106,7 @@ function Calendar({
           nav_button_next: "absolute right-1",
           table: "w-full border-collapse space-y-1",
           head_row: "flex",
-          head_cell:
-            "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
+          head_cell: "text-muted-foreground rounded-md w-9 font-normal text-[0.8rem]",
           row: "flex w-full mt-2",
           cell: "h-9 w-9 text-center text-sm p-0 relative [&:has([aria-selected].day-range-end)]:rounded-r-md [&:has([aria-selected].day-outside)]:bg-accent/50 [&:has([aria-selected])]:bg-accent first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
           day: cn(
@@ -122,24 +126,36 @@ function Calendar({
           ...classNames,
         }}
         components={{
-          IconLeft: ({ ..._props }) => <ChevronLeft className="h-4 w-4" />,
-          IconRight: ({ ..._props }) => <ChevronRight className="h-4 w-4" />,
+          IconLeft: () => <ChevronLeft className="h-4 w-4" />,
+          IconRight: () => <ChevronRight className="h-4 w-4" />,
           Day: renderDay,
         }}
         modifiers={modifiers}
         onDayClick={handleDayClick}
         {...props}
       />
-      {/* Event list for selected day */}
       {selectedEvents.length > 0 && (
-        <div className="mt-2 p-2 border rounded bg-muted/30">
-          <div className="font-semibold mb-1">Events on {selectedKey}:</div>
+        <div className="mt-2 rounded border bg-muted/30 p-2">
+          <div className="mb-1 font-semibold">Events on {selectedKey}:</div>
           <ul className="space-y-1">
-            {selectedEvents.map((ev, i) => (
-              <li key={i} className="flex items-center gap-2">
-                <span className="inline-block w-2 h-2 rounded-full" style={{ background: ev[eventColorKey] || '#6366f1' }} />
-                <span className="font-medium cursor-pointer underline" onClick={() => onEventClick && onEventClick(ev)}>{ev.title}</span>
-                {ev.details && <span className="text-xs text-muted-foreground ml-2">{ev.details}</span>}
+            {selectedEvents.map((event, index) => (
+              <li key={index} className="flex items-center gap-2">
+                <span
+                  className="inline-block h-2 w-2 rounded-full"
+                  style={{ background: event.color || "#6366f1" }}
+                />
+                <button
+                  type="button"
+                  className="cursor-pointer font-medium underline"
+                  onClick={() => onEventClick?.(event)}
+                >
+                  {event.title}
+                </button>
+                {event.details && (
+                  <span className="ml-2 text-xs text-muted-foreground">
+                    {event.details}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -148,6 +164,7 @@ function Calendar({
     </div>
   );
 }
+
 Calendar.displayName = "Calendar";
 
 export { Calendar };
