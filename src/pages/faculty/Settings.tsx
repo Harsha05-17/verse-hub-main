@@ -9,7 +9,7 @@ import { User, Settings as SettingsIcon, Shield, Bell, Eye, FileText, Sparkles, 
 import { useStore } from '../../store/useStore';
 
 // Modular section components for clarity and extensibility
-function Section({ title, description, children, icon }) {
+function Section({ title, description, children, icon }: { title: string; description: string; children: React.ReactNode; icon?: React.ReactNode }) {
 	return (
 		<Card className="max-w-2xl mx-auto animate-fade-in mb-8">
 			<CardHeader className="flex flex-row items-center gap-2">
@@ -32,12 +32,12 @@ const FacultySettings: React.FC = () => {
 	const [profile, setProfile] = useState(settings.profile);
 		const [preferences, setPreferences] = useState({
 			...settings.preferences,
-			screenReader: (settings.preferences as any).screenReader ?? false,
-			textToSpeech: (settings.preferences as any).textToSpeech ?? false,
-			notificationSound: (settings.preferences as any).notificationSound ?? false,
-			highContrast: (settings.preferences as any).highContrast ?? false,
-			customPalette: (settings.preferences as any).customPalette ?? '#6366f1',
-			fontChoice: (settings.preferences as any).fontChoice ?? 'system',
+			screenReader: settings.preferences.screenReader ?? false,
+			textToSpeech: settings.preferences.textToSpeech ?? false,
+			notificationSound: settings.preferences.notificationSound ?? false,
+			highContrast: settings.preferences.highContrast ?? false,
+			customPalette: settings.preferences.customPalette ?? '#6366f1',
+			fontChoice: settings.preferences.fontChoice ?? 'system',
 		});
 	const [privacy, setPrivacy] = useState(settings.privacy);
 	const [notification, setNotification] = useState(settings.notifications);
@@ -66,15 +66,15 @@ const FacultySettings: React.FC = () => {
 			};
 			mediaQuery.addEventListener('change', handler);
 			return () => {
-				mediaQuery && mediaQuery.removeEventListener('change', handler);
+				if (mediaQuery) mediaQuery.removeEventListener('change', handler);
 			};
 		}
 	}, [preferences.theme]);
 
 	// Save handlers with feedback
-	function handleSave(section: keyof typeof settings, value: any) {
+	function handleSave<K extends keyof typeof settings>(section: K, value: Partial<(typeof settings)[K]>) {
 		updateSettings(section, value);
-		setSubmitted(section as string);
+		setSubmitted(section);
 		setTimeout(() => setSubmitted(null), 2000);
 	}
 
@@ -148,7 +148,7 @@ const FacultySettings: React.FC = () => {
 											<div className="flex-1">
 												<label className="block font-semibold mb-1" htmlFor="theme-select">Theme</label>
 												<select id="theme-select" className="border rounded px-3 py-2 w-full" value={preferences.theme} onChange={e => {
-													setPreferences(p => ({ ...p, theme: e.target.value as any }));
+													setPreferences(p => ({ ...p, theme: e.target.value as 'light' | 'dark' | 'system' }));
 												}} aria-label="Theme Selection">
 													<option value="light">Light</option>
 													<option value="dark">Dark</option>
@@ -190,7 +190,7 @@ const FacultySettings: React.FC = () => {
 								</TabsContent>
 								<TabsContent value="privacy">
 									<Section title="Privacy" description="Control your data and visibility" icon={<Lock className="text-primary" />}>
-							<select className="border rounded px-3 py-2 w-full" value={privacy.profileVisibility} onChange={e => setPrivacy(p => ({ ...p, profileVisibility: e.target.value as any }))}>
+							<select className="border rounded px-3 py-2 w-full" value={privacy.profileVisibility} onChange={e => setPrivacy(p => ({ ...p, profileVisibility: e.target.value as 'public' | 'private' | 'department' }))}>
 								<option value="public">Public</option>
 								<option value="private">Private</option>
 								<option value="department">Department Only</option>
