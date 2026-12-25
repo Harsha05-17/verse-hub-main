@@ -24,6 +24,12 @@ export default tseslint.config(
         { allowConstantExport: true },
       ],
       "@typescript-eslint/no-unused-vars": "off",
+      // Use ESLint core for this rule; the typescript-eslint wrapper crashes with the current ESLint 9 rule API.
+      "@typescript-eslint/no-unused-expressions": "off",
+      "no-unused-expressions": [
+        "error",
+        { allowShortCircuit: true, allowTernary: true },
+      ],
     },
   }
 );
