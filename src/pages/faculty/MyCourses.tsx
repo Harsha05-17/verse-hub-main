@@ -352,7 +352,7 @@ const MyCourses: React.FC = () => {
 											const base = new Date(today.getFullYear(), m, 1);
 											const start = startOfMonth(base);
 											const end = endOfMonth(base);
-											let days: Date[] = [];
+											const days: Date[] = [];
 											for (let d = start.getDate(); d <= end.getDate(); d++) {
 												const date = new Date(base.getFullYear(), base.getMonth(), d);
 												if (!isSunday(date)) days.push(date);
