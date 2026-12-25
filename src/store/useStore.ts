@@ -16,6 +16,7 @@ interface User {
   role: 'admin' | 'faculty' | 'hr';
   avatar?: string;
   bio?: string;
+  position?: string;
   department?: string;
   phone?: string;
   address?: string;
@@ -31,6 +32,18 @@ interface Meeting {
   description?: string;
 }
 
+export interface Mentee {
+  id: string;
+  name: string;
+  email: string;
+  studentId: string;
+  department: string;
+  year: number;
+  avatar?: string;
+  skills: Array<{ name: string; progress: number }>;
+  goals: Array<{ id: string; title: string; description: string; deadline: string; status: 'pending' | 'in-progress' | 'completed' }>;
+}
+
 interface Faculty {
   id: string;
   name: string;
@@ -42,6 +55,7 @@ interface Faculty {
   status: 'active' | 'inactive' | 'pending';
   role: 'admin' | 'faculty' | 'hr';
   avatar?: string;
+  bio?: string;
 }
 
 interface Course {

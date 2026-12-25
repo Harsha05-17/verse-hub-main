@@ -248,7 +248,7 @@ const FacultyPerformance: React.FC = () => {
 								<select
 									className="border rounded px-3 py-2"
 									value={filter}
-									onChange={e => setFilter(e.target.value as any)}
+									onChange={e => setFilter(e.target.value as 'all' | 'A' | 'B' | 'C' | 'D' | 'F')}
 									aria-label="Filter by grade"
 								>
 									<option value="all">All</option>

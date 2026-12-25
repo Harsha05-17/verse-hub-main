@@ -223,7 +223,7 @@ const FacultyAttendance: React.FC = () => {
 								   <select
 									   className="border rounded px-3 py-2 min-w-[120px]"
 									   value={filter}
-									   onChange={e => setFilter(e.target.value as any)}
+									   onChange={e => setFilter(e.target.value as 'all' | 'present' | 'absent' | 'late')}
 									   aria-label="Filter attendance"
 								   >
 									   <option value="all">All</option>

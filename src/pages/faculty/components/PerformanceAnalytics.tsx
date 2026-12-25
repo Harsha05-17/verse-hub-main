@@ -1,5 +1,5 @@
 import React from 'react';
-// @ts-ignore
+// @ts-expect-error ChartContainer is not yet exported from the shared chart module.
 import { ChartContainer } from '@/components/ui/chart';
 import { LineChart as ReLineChart, CartesianGrid, XAxis, YAxis, Tooltip, Line } from 'recharts';
 

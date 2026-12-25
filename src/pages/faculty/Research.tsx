@@ -84,7 +84,7 @@ const FacultyResearch: React.FC = () => {
 				doi: newPub.doi,
 				year: Number(newPub.year),
 				authors: Array.from(authorList).filter(Boolean),
-				status: newPub.status as any,
+				status: newPub.status as 'draft' | 'under-review' | 'accepted' | 'published',
 				citations: 0
 			});
 			setShowAdd(false);
@@ -179,7 +179,7 @@ const FacultyResearch: React.FC = () => {
 							   <select
 								   className="border rounded px-3 py-2"
 								   value={filter}
-								   onChange={e => setFilter(e.target.value as any)}
+								   onChange={e => setFilter(e.target.value as 'all' | 'published' | 'under-review' | 'draft')}
 								   aria-label="Filter publications"
 							   >
 								   <option value="all">All</option>

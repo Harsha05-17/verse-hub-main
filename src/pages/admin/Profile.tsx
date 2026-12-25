@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, type ChangeEvent } from 'react';
 import { User, Save, Upload, Users, BookOpen, Key, Download, Trash2, Activity, ShieldCheck } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -63,13 +63,16 @@ export default function AdminProfile() {
 	const [showPassword, setShowPassword] = useState(false);
 	const [passwordStrength, setPasswordStrength] = useState(0);
 	const [tab, setTab] = useState('profile');
-	const fileInputRef = useRef(null);
+	const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-		const handleAvatarChange = (e: any) => {
+		const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
 			const file = e.target.files?.[0];
 			if (file) {
 				const reader = new FileReader();
-				reader.onload = (ev: any) => setAvatarPreview(ev.target.result);
+				reader.onload = () => {
+          const result = reader.result;
+          if (typeof result === "string") setAvatarPreview(result);
+        };
 				reader.readAsDataURL(file);
 			}
 		};
@@ -77,7 +80,7 @@ export default function AdminProfile() {
 		const handleDownloadProfile = () => {};
 		const handleDeactivateAccount = () => {};
 		const handleChangePassword = () => {};
-		const handlePasswordInput = (e: any) => {
+		const handlePasswordInput = (e: ChangeEvent<HTMLInputElement>) => {
 			const val = e.target.value;
 			setPasswordData({ ...passwordData, new: val });
 			let score = 0;
@@ -135,7 +138,7 @@ export default function AdminProfile() {
 														variant="ghost"
 														size="icon"
 														className="absolute bottom-0 right-0 bg-white/80 hover:bg-white"
-														onClick={() => fileInputRef.current && (fileInputRef.current as any).click()}
+														onClick={() => fileInputRef.current?.click()}
 													>
 														<Upload className="h-4 w-4 text-primary" />
 													</Button>

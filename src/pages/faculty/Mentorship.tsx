@@ -1,5 +1,7 @@
+import type { Mentee } from '../../store/useStore';
+
 type DetailedActivity = {
-	mentee: any;
+	mentee: Mentee;
 	activity: string;
 	date: string;
 };
@@ -17,27 +19,27 @@ import { useStore } from '../../store/useStore';
 const responseTemplates = [
 	{
 		label: 'Encouragement',
-		get: (mentee: any) => `Hi ${mentee.name}, keep up the great work on your goals! Let me know if you need any support.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, keep up the great work on your goals! Let me know if you need any support.`
 	},
 	{
 		label: 'Deadline Reminder',
-		get: (mentee: any) => `Hi ${mentee.name}, just a reminder to check your upcoming goal deadlines. Let me know if you have any blockers.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, just a reminder to check your upcoming goal deadlines. Let me know if you have any blockers.`
 	},
 	{
 		label: 'Schedule 1:1',
-		get: (mentee: any) => `Hi ${mentee.name}, let's schedule a 1:1 meeting to discuss your progress and any challenges.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, let's schedule a 1:1 meeting to discuss your progress and any challenges.`
 	},
 	{
 		label: 'At-Risk Intervention',
-		get: (mentee: any) => `Hi ${mentee.name}, I've noticed some of your goals are pending. Let's connect soon to ensure you have the support you need.`
+		get: (mentee: Mentee) => `Hi ${mentee.name}, I've noticed some of your goals are pending. Let's connect soon to ensure you have the support you need.`
 	},
 	{
 		label: 'Custom',
-		get: (mentee: any) => ''
+		get: (mentee: Mentee) => ''
 	}
 ];
 
-const AdvancedResponseTemplates: React.FC<{ mentee: any }> = ({ mentee }) => {
+const AdvancedResponseTemplates: React.FC<{ mentee: Mentee }> = ({ mentee }) => {
 	const [selected, setSelected] = React.useState(0);
 	const [custom, setCustom] = React.useState('');
 	const [copied, setCopied] = React.useState(false);
@@ -428,7 +430,7 @@ const FacultyMentorship: React.FC = () => {
 																				{((myMentees.length > 0 ? myMentees : mockMentees).slice(0, 5)).map((m, idx) => {
 																					const lastGoal = m.goals[m.goals.length - 1];
 																					let activity = '';
-																					let date = lastGoal?.deadline || '2025-08-01';
+																					const date = lastGoal?.deadline || '2025-08-01';
 																					if (lastGoal?.status === 'completed') activity = `Completed goal: ${lastGoal.title}`;
 																					else if (lastGoal?.status === 'in-progress') activity = `Progressed on: ${lastGoal.title}`;
 																					else if (lastGoal?.status === 'pending') activity = `New goal: ${lastGoal.title}`;
@@ -458,8 +460,8 @@ const FacultyMentorship: React.FC = () => {
 				<div className="mb-2"><span className="font-semibold">Date:</span> {detailedActivity.date}</div>
 				<div className="mb-2"><span className="font-semibold">Email:</span> {detailedActivity.mentee.email}</div>
 				<div className="mb-2"><span className="font-semibold">Year:</span> {detailedActivity.mentee.year}</div>
-				<div className="mb-2"><span className="font-semibold">Skills:</span> {detailedActivity.mentee.skills.map((s: any) => s.name).join(', ')}</div>
-				<div className="mb-2"><span className="font-semibold">Goals:</span> {detailedActivity.mentee.goals.map((g: any) => g.title).join(', ')}</div>
+				<div className="mb-2"><span className="font-semibold">Skills:</span> {detailedActivity.mentee.skills.map((s) => s.name).join(', ')}</div>
+				<div className="mb-2"><span className="font-semibold">Goals:</span> {detailedActivity.mentee.goals.map((g) => g.title).join(', ')}</div>
 				<div className="flex justify-end mt-4">
 					<Button size="sm" variant="outline" onClick={() => setDetailedActivity(null)}>Close</Button>
 				</div>
@@ -587,7 +589,7 @@ const FacultyMentorship: React.FC = () => {
 						<select
 							className="border rounded px-3 py-2"
 							value={filter}
-							onChange={e => setFilter(e.target.value as any)}
+							onChange={e => setFilter(e.target.value as 'all' | 'in-progress' | 'completed' | 'pending')}
 							aria-label="Filter by goal status"
 						>
 							<option value="all">All</option>

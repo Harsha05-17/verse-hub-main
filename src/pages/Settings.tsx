@@ -1,15 +1,12 @@
-import { useState, useEffect } from 'react';
-import { useState, useEffect } from 'react';
-  Settings as SettingsIcon, 
-  User, 
-  Lock, 
+import React, { useState, useEffect } from 'react';
+import {
+  User,
+  Lock,
   Bell,
   Palette,
   Shield,
-  Globe,
   Monitor,
   Smartphone,
-  Key,
   Eye,
   EyeOff,
   Save,
@@ -17,7 +14,6 @@ import { useState, useEffect } from 'react';
   Download,
   Trash2,
   AlertCircle,
-  CheckCircle
 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -37,9 +33,8 @@ import { useToast } from '@/hooks/use-toast';
 import { validatePassword, downloadMockFile, handleFileUpload } from '@/utils/fileUtils';
 
 export default function Settings() {
-  const { user, theme, toggleTheme, settings, updateSettings } = useStore();
+  const { user, theme, settings, updateSettings } = useStore();
   // Apply theme, font size, and high contrast mode immediately when preferences change
-  import { useEffect } from 'react';
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.style.fontSize = settings.preferences.fontSize === 'large' ? '18px' : settings.preferences.fontSize === 'small' ? '14px' : '16px';
@@ -178,7 +173,7 @@ export default function Settings() {
     });
   };
 
-  const handlePreferenceChange = (key: keyof typeof settings.preferences, value: any) => {
+  const handlePreferenceChange = <K extends keyof typeof settings.preferences,>(key: K, value: (typeof settings.preferences)[K]) => {
     updateSettings('preferences', { [key]: value });
     toast({
       title: "Preferences Updated",
@@ -187,7 +182,7 @@ export default function Settings() {
     });
   };
 
-  const handlePrivacyChange = (key: keyof typeof settings.privacy, value: any) => {
+  const handlePrivacyChange = <K extends keyof typeof settings.privacy,>(key: K, value: (typeof settings.privacy)[K]) => {
     updateSettings('privacy', { [key]: value });
     toast({
       title: "Privacy Settings Updated",
@@ -619,7 +614,7 @@ export default function Settings() {
                       <div className="space-y-2">
                         <Label htmlFor="theme">Theme</Label>
                         <Select value={settings.preferences.theme} onValueChange={(value) => {
-                          handlePreferenceChange('theme', value as any);
+                          handlePreferenceChange('theme', value as typeof settings.preferences.theme);
                           // Update Zustand theme value for global effect
                           if (value === 'dark') {
                             document.documentElement.classList.add('dark');
@@ -663,7 +658,7 @@ export default function Settings() {
 
                       <div className="space-y-2">
                         <Label htmlFor="font-size">Font Size</Label>
-                        <Select value={settings.preferences.fontSize} onValueChange={(value: any) => handlePreferenceChange('fontSize', value)}>
+                        <Select value={settings.preferences.fontSize} onValueChange={(value) => handlePreferenceChange('fontSize', value as typeof settings.preferences.fontSize)}>
                           <SelectTrigger>
                             <SelectValue />
                           </SelectTrigger>
@@ -702,7 +697,7 @@ export default function Settings() {
                     <CardContent className="space-y-6">
                       <div className="space-y-2">
                         <Label htmlFor="profile-visibility">Profile Visibility</Label>
-                        <Select value={settings.privacy.profileVisibility} onValueChange={(value: any) => handlePrivacyChange('profileVisibility', value)}>
+                        <Select value={settings.privacy.profileVisibility} onValueChange={(value) => handlePrivacyChange('profileVisibility', value as typeof settings.privacy.profileVisibility)}>
                           <SelectTrigger>
                             <SelectValue />
                           </SelectTrigger>

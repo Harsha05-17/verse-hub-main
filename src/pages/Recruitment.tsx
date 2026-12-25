@@ -16,7 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { StatsCard } from '@/components/ui/stats-card';
@@ -205,11 +205,11 @@ const [openPositions, setOpenPositions] = useState([
   }
 ]);
 
-  const getStatusColor = (status: string) => {
+  const getStatusColor = (status: string): BadgeProps['variant'] => {
     switch (status) {
-      case 'approved': return 'success';
-      case 'interview': return 'primary';
-      case 'review': return 'warning';
+      case 'approved': return 'default';
+      case 'interview': return 'outline';
+      case 'review': return 'secondary';
       case 'pending': return 'secondary';
       case 'rejected': return 'destructive';
       default: return 'secondary';
@@ -498,7 +498,7 @@ const [openPositions, setOpenPositions] = useState([
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 mb-2">
                             <h3 className="font-semibold text-lg">{application.name}</h3>
-                            <Badge variant={getStatusColor(application.status) as any}>
+                            <Badge variant={getStatusColor(application.status)}>
                               {getStatusIcon(application.status)}
                               <span className="ml-1 capitalize">{application.status}</span>
                             </Badge>
