@@ -19,7 +19,7 @@ This repository is a prototype, not a production-ready institutional system. Do 
 
 ### Frontend
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 20.19.1+ and npm.
 
 ```bash
 git clone https://github.com/Harsha05-17/verse-hub-main.git
@@ -93,7 +93,7 @@ The tracked SQLite file is synthetic demonstration data only. Keep it synthetic.
 
 ## Quality checks
 
-GitHub Actions runs the frontend production build and lint command, plus Python backend tests. A passing backend test suite does not certify the full frontend/backend integration or production security.
+GitHub Actions runs the frontend production build and ESLint, Python backend regression tests, CodeQL analysis for JavaScript/TypeScript and Python, and a weekly npm audit that fails on any known vulnerability. The current main dependency graph passes the zero-vulnerability audit gate. A passing test suite does not certify the full frontend/backend integration or production security.
 
 ## License
 
